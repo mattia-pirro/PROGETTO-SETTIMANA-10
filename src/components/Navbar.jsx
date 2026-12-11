@@ -1,12 +1,47 @@
+import { useState } from "react";
 import { Container, Nav, Navbar, Form } from "react-bootstrap";
-import { Link, useLocation } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { IoIosSearch } from "react-icons/io";
+import { weatherUrl } from "../config";
 import logo from "../assets/img/meteoIcon.png";
 
 const MyNavbar = () => {
+  const [text, setText] = useState("");
+  const [error, setError] = useState(null);
   const location = useLocation();
+  const navigate = useNavigate();
   const isHome = location.pathname === "/";
   const isMeteo = location.pathname.includes("/meteo");
+
+  const textChange = (e) => {
+    setText(e.target.value);
+    setError(null);
+  };
+
+  const searchSubmit = async (e) => {
+    e.preventDefault();
+    const query = text.trim();
+
+    if (query.length < 3) {
+      return;
+    }
+
+    try {
+      const response = await fetch(weatherUrl("weather", { q: query }));
+      if (response.status === 404) {
+        navigate("/meteo/not-found");
+        return;
+      }
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      const data = await response.json();
+      setText("");
+      navigate(`/meteo/${data.id}`);
+    } catch (err) {
+      setError(err.message);
+    }
+  };
 
   let homeClass = "nav-link nav-pill-link rounded-pill px-3";
   if (isHome) {
@@ -18,21 +53,34 @@ const MyNavbar = () => {
     meteoClass = meteoClass + " active";
   }
 
+  let errorText = null;
+  if (error) {
+    errorText = (
+      <p className="m-0 mt-1 ms-3 small text-danger fw-bold">{error}</p>
+    );
+  }
+
   let content = null;
   if (isMeteo) {
     content = (
-      <Form
-        className="d-flex align-items-center rounded-pill px-3 py-1 mt-2 mt-lg-0"
-        style={{ backgroundColor: "#FCEBDD", width: "300px" }}
-      >
-        <IoIosSearch className="fs-4 text-secondary me-2" />
-        <Form.Control
-          type="text"
-          size="sm"
-          placeholder="Cerca una città..."
-          className="border-0 bg-transparent shadow-none p-0"
-        />
-      </Form>
+      <div className="mt-2 mt-lg-0">
+        <Form
+          onSubmit={searchSubmit}
+          className="d-flex align-items-center rounded-pill px-3 py-1"
+          style={{ backgroundColor: "#FCEBDD", width: "300px" }}
+        >
+          <IoIosSearch className="fs-4 text-secondary me-2" />
+          <Form.Control
+            type="text"
+            size="sm"
+            placeholder="Cerca una città..."
+            value={text}
+            onChange={textChange}
+            className="border-0 bg-transparent shadow-none p-0"
+          />
+        </Form>
+        {errorText}
+      </div>
     );
   }
 
@@ -42,7 +90,7 @@ const MyNavbar = () => {
         <Navbar
           expand="lg"
           style={{ backgroundColor: "#5CCDCC" }}
-          className="px-5"
+          className="px-4"
         >
           <Container fluid className="px-4 py-2">
             <a
