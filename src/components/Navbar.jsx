@@ -22,6 +22,11 @@ const MyNavbar = () => {
     e.preventDefault();
     const query = text.trim();
 
+    if (query === "") {
+      navigate("/meteo");
+      return;
+    }
+
     if (query.length < 3) {
       return;
     }
@@ -29,6 +34,7 @@ const MyNavbar = () => {
     try {
       const response = await fetch(weatherUrl("weather", { q: query }));
       if (response.status === 404) {
+        setText("");
         navigate("/meteo/not-found");
         return;
       }
@@ -63,14 +69,15 @@ const MyNavbar = () => {
   let content = null;
   if (isMeteo) {
     content = (
-      <div className="mt-2 mt-lg-0">
+      <div className="mt-2 mt-md-0">
         <Form
           onSubmit={searchSubmit}
-          className="d-flex align-items-center rounded-pill px-3 py-1"
-          style={{ backgroundColor: "#FCEBDD", width: "300px" }}
+          className="d-flex align-items-center rounded-pill px-3 py-1 w-100"
+          style={{ backgroundColor: "#FCEBDD" }}
         >
           <IoIosSearch className="fs-4 text-secondary me-2" />
           <Form.Control
+            style={{ width: "220px" }}
             type="text"
             size="sm"
             placeholder="Cerca una città..."
@@ -85,37 +92,35 @@ const MyNavbar = () => {
   }
 
   return (
-    <>
-      <header className="sticky-top">
-        <Navbar
-          expand="lg"
-          style={{ backgroundColor: "#5CCDCC" }}
-          className="px-4"
-        >
-          <Container fluid className="px-4 py-2">
-            <a
-              href={location.pathname}
-              className="navbar-brand d-flex align-items-center gap-2 me-4"
-            >
-              <img src={logo} alt="EpiWeather" style={{ height: "36px" }} />
-              <span className="title-logo fw-bold">EpiWeather</span>
-            </a>
-            <Navbar.Toggle aria-controls="basic-navbar-nav" />
-            <Navbar.Collapse id="basic-navbar-nav">
-              <Nav className="me-auto gap-2">
-                <Link to="/" className={homeClass}>
-                  Home
-                </Link>
-                <Link to="/meteo" className={meteoClass}>
-                  Meteo
-                </Link>
-              </Nav>
-              {content}
-            </Navbar.Collapse>
-          </Container>
-        </Navbar>
-      </header>
-    </>
+    <header className="sticky-top">
+      <Navbar
+        expand="md"
+        style={{ backgroundColor: "#5CCDCC" }}
+        className="px-4"
+      >
+        <Container fluid className="px-4 py-2">
+          <a
+            href={location.pathname}
+            className="navbar-brand d-flex align-items-center gap-2 me-4"
+          >
+            <img src={logo} alt="EpiWeather" style={{ height: "36px" }} />
+            <span className="title-logo fw-bold">EpiWeather</span>
+          </a>
+          <Navbar.Toggle aria-controls="basic-navbar-nav" />
+          <Navbar.Collapse id="basic-navbar-nav">
+            <Nav className="me-auto gap-2 my-2">
+              <Link to="/" className={homeClass}>
+                Home
+              </Link>
+              <Link to="/meteo" className={meteoClass}>
+                Meteo
+              </Link>
+            </Nav>
+            {content}
+          </Navbar.Collapse>
+        </Container>
+      </Navbar>
+    </header>
   );
 };
 

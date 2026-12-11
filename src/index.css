@@ -1,22 +1,28 @@
 body {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #e6f8f7 0%, #ffffff 50%, #fdf4ec 100%);
+  background-attachment: fixed;
   min-width: 375px;
 }
 
+main {
+  height: 100vh;
+}
+
 .nav-pill-link {
-  color: #576068 !important;
+  color: #12263a;
 }
 
 .nav-pill-link:hover,
 .nav-pill-link:focus,
 .nav-pill-link.active {
   background-color: #07b3b9;
-  color: #12263a !important;
 }
 
 .title-logo {
   color: #12263a !important;
 }
 
-.meteoBtn:hover{
+.meteoBtn:hover {
   background-color: #07b3b9 !important;
 }
