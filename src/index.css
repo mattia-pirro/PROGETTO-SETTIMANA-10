@@ -1,0 +1,22 @@
+body {
+  min-width: 375px;
+}
+
+.nav-pill-link {
+  color: #576068 !important;
+}
+
+.nav-pill-link:hover,
+.nav-pill-link:focus,
+.nav-pill-link.active {
+  background-color: #07b3b9;
+  color: #12263a !important;
+}
+
+.title-logo {
+  color: #12263a !important;
+}
+
+.meteoBtn:hover{
+  background-color: #07b3b9 !important;
+}
