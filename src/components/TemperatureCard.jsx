@@ -73,7 +73,9 @@ const MyTemperatureCard = ({ meteo, previsioni }) => {
       style={{ backgroundColor: "#FCEBDD", color: "#1e2a4a" }}
     >
       <div className="d-flex justify-content-between align-items-start">
-        <p className="m-0 fs-4 text-secondary">{country}</p>
+        <p className="m-0 fs-4 fw-bold" style={{ color: "#1e2a4a" }}>
+          {country}
+        </p>
         <p className="m-0 fs-5">{formatTime(now, meteo.timezone)}</p>
       </div>
 
