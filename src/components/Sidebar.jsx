@@ -19,12 +19,14 @@ const MySidebar = ({ favorites, selectedId, onRemove }) => {
   if (open) {
     if (favorites.length === 0) {
       content = (
-        <p
-          className="m-0 small fst-italic mx-4 mx-md-0"
-          style={{ color: "#1e2a4a" }}
-        >
-          Nessuna città tra i preferiti
-        </p>
+        <div>
+          <p
+            className="m-0 small fst-italic mx-4 mx-md-0 mt-2"
+            style={{ color: "#1e2a4a" }}
+          >
+            Nessuna città tra i preferiti
+          </p>
+        </div>
       );
     } else {
       content = (

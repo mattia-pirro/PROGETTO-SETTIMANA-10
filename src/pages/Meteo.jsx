@@ -100,7 +100,7 @@ const MyMeteo = () => {
     content = (
       <div
         className="d-flex flex-column justify-content-center align-items-center text-center px-3"
-        style={{ minHeight: "80vh" }}
+        style={{ minHeight: "100vh" }}
       >
         <IoIosSearch
           style={{ width: "160px", height: "160px", color: "#1e2a4a" }}

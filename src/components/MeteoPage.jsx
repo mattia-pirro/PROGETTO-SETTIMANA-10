@@ -8,6 +8,7 @@ import {
 import MyCityHeader from "./CityHeader";
 import MyInfoCard from "./InfoCard";
 import MyTemperatureCard from "./TemperatureCard";
+import MyWeatherMap from "./WeatherMap";
 
 const MyMeteoPage = ({ meteo, previsioni, isFavorite, onToggleFavorite }) => {
   const now = previsioni.list[0];
@@ -59,6 +60,7 @@ const MyMeteoPage = ({ meteo, previsioni, isFavorite, onToggleFavorite }) => {
         </Col>
       </Row>
       <MyTemperatureCard meteo={meteo} previsioni={previsioni} />
+      <MyWeatherMap meteo={meteo} />
     </Container>
   );
 };
