@@ -7,6 +7,7 @@ import {
 } from "react-icons/wi";
 import MyCityHeader from "./CityHeader";
 import MyInfoCard from "./InfoCard";
+import MyTemperatureCard from "./TemperatureCard";
 
 const MyMeteoPage = ({ meteo, previsioni, isFavorite, onToggleFavorite }) => {
   const now = previsioni.list[0];
@@ -22,7 +23,7 @@ const MyMeteoPage = ({ meteo, previsioni, isFavorite, onToggleFavorite }) => {
       <Row className="g-3">
         <Col xs={12} md={6}>
           <MyInfoCard
-            icon={<WiStrongWind style={{ width: "120px", height: "120px" }} />}
+            icon={<WiStrongWind style={{ width: "70px", height: "70px" }} />}
             title="Vento"
             value={meteo.wind.speed * 3.6}
             nextValue={now.wind.speed * 3.6}
@@ -31,7 +32,7 @@ const MyMeteoPage = ({ meteo, previsioni, isFavorite, onToggleFavorite }) => {
         </Col>
         <Col xs={12} md={6}>
           <MyInfoCard
-            icon={<WiRain style={{ width: "120px", height: "120px" }} />}
+            icon={<WiRain style={{ width: "70px", height: "70px" }} />}
             title="Probabilità di pioggia"
             value={now.pop * 100}
             nextValue={next.pop * 100}
@@ -40,7 +41,7 @@ const MyMeteoPage = ({ meteo, previsioni, isFavorite, onToggleFavorite }) => {
         </Col>
         <Col xs={12} md={6}>
           <MyInfoCard
-            icon={<WiThermometer style={{ width: "120px", height: "120px" }} />}
+            icon={<WiThermometer style={{ width: "70px", height: "70px" }} />}
             title="Temperatura"
             value={meteo.main.temp}
             nextValue={now.main.temp}
@@ -49,7 +50,7 @@ const MyMeteoPage = ({ meteo, previsioni, isFavorite, onToggleFavorite }) => {
         </Col>
         <Col xs={12} md={6}>
           <MyInfoCard
-            icon={<WiHumidity style={{ width: "120px", height: "120px" }} />}
+            icon={<WiHumidity style={{ width: "70px", height: "70px" }} />}
             title="Umidità"
             value={meteo.main.humidity}
             nextValue={now.main.humidity}
@@ -57,6 +58,7 @@ const MyMeteoPage = ({ meteo, previsioni, isFavorite, onToggleFavorite }) => {
           />
         </Col>
       </Row>
+      <MyTemperatureCard meteo={meteo} previsioni={previsioni} />
     </Container>
   );
 };

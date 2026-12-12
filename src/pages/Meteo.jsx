@@ -141,14 +141,14 @@ const MyMeteo = () => {
     <main>
       <Container fluid className="p-0 h-100">
         <Row className="g-0 h-100">
-          <Col xs={12} md={4} lg={3} xl={2} h-100>
+          <Col xs={12} md={4} lg={3} xl={2}>
             <MySidebar
               favorites={favorites}
               selectedId={cityId}
               onRemove={removeFavorite}
             />
           </Col>
-          <Col xs={12} md={8} lg={9} xl={10} className="h-100">
+          <Col xs={12} md={8} lg={9} xl={10}>
             {content}
           </Col>
         </Row>

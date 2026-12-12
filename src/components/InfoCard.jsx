@@ -12,7 +12,7 @@ const MyInfoCard = ({ icon, title, value, nextValue, unit }) => {
 
   return (
     <div
-      className="d-flex align-items-center p-4 rounded-4 ps-3"
+      className="d-flex align-items-center p-4 rounded-4 ps-3 h-100"
       style={{ backgroundColor: "#FCEBDD", color: "#1e2a4a" }}
     >
       <div className="me-3">{icon}</div>
