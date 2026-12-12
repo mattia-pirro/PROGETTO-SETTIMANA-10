@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router";
+import { Container, Row, Col } from "react-bootstrap";
 import { IoIosSearch } from "react-icons/io";
 import { weatherUrl } from "../config";
+import MySidebar from "../components/Sidebar";
 import MyMeteoPage from "../components/MeteoPage";
 import MySpinner from "../components/Spinner";
 import ErrorAlert from "../components/Alert";
@@ -135,7 +137,24 @@ const MyMeteo = () => {
     );
   }
 
-  return <main>{content}</main>;
+  return (
+    <main>
+      <Container fluid className="p-0 h-100">
+        <Row className="g-0 h-100">
+          <Col xs={12} md={4} lg={3} xl={2} h-100>
+            <MySidebar
+              favorites={favorites}
+              selectedId={cityId}
+              onRemove={removeFavorite}
+            />
+          </Col>
+          <Col xs={12} md={8} lg={9} xl={10} className="h-100">
+            {content}
+          </Col>
+        </Row>
+      </Container>
+    </main>
+  );
 };
 
 export default MyMeteo;
